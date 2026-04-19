@@ -1,0 +1,99 @@
+<div class="layout">
+  <aside class="sidebar" [class.collapsed]="isCollapsed" [class.mobile-open]="isMobileOpen">
+
+    <!-- Header -->
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <span class="brand-name">EmpAdmin</span>
+      </div>
+      <button class="toggle-btn" (click)="toggleSidebar()" title="Toggle Sidebar">
+        <i class="fa-solid" [ngClass]="isCollapsed ? 'fa-angles-right' : 'fa-angles-left'"></i>
+      </button>
+    </div>
+
+    <!-- Nav -->
+    <nav class="sidebar-nav">
+      <ul class="nav-list">
+        <ng-container *ngFor="let item of navItems">
+
+          <li class="nav-item" *ngIf="!item.children">
+            <a class="nav-link"
+               [routerLink]="item.route"
+               routerLinkActive="active"
+               (click)="closeMobile()"
+               [title]="isCollapsed ? item.label : ''">
+              <i [class]="item.icon + ' nav-icon'"></i>
+              <span class="nav-label">{{ item.label }}</span>
+            </a>
+          </li>
+
+          <li class="nav-item has-submenu" *ngIf="item.children" [class.open]="item.expanded">
+            <a class="nav-link" (click)="toggleSubmenu(item)" [title]="isCollapsed ? item.label : ''">
+              <i [class]="item.icon + ' nav-icon'"></i>
+              <span class="nav-label">{{ item.label }}</span>
+              <i class="fa-solid fa-chevron-down arrow-icon ms-auto"></i>
+            </a>
+            <ul class="submenu" [class.show]="item.expanded">
+              <li *ngFor="let child of item.children">
+                <a class="submenu-link"
+                   [routerLink]="child.route"
+                   routerLinkActive="active"
+                   (click)="closeMobile()">
+                  <i [class]="child.icon + ' submenu-icon'"></i>
+                  <span>{{ child.label }}</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+        </ng-container>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <span class="user-name">Admin</span>
+          <span class="user-role">Super Admin</span>
+        </div>
+      </div>
+      <a class="logout-btn" routerLink="/login" title="Logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </a>
+    </div>
+  </aside>
+
+  <div class="layout-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <i class="fa-solid fa-shield-halved topbar-icon"></i>
+        <div>
+          <h1 class="topbar-title">Admin Dashboard</h1>
+          <span class="topbar-sub">Employee Management System</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-badge">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge-dot"></span>
+        </div>
+        <div class="topbar-user">
+          <div class="topbar-avatar">A</div>
+          <span class="topbar-name">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
+
+<button class="mobile-toggle-btn d-lg-none" (click)="toggleMobile()">
+  <i class="fa-solid fa-bars"></i>
+</button>

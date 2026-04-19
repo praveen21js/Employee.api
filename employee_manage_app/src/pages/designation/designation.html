@@ -1,0 +1,124 @@
+<div class="page-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1 class="page-title">Designation Management</h1>
+    <p class="page-subtitle">Manage designation information and department mapping</p>
+  </div>
+
+  <!-- Alert Message -->
+  <div *ngIf="message()" class="alert-message" [ngClass]="messageType() === 'success' ? 'alert-success' : 'alert-error'">
+    <i class="fa-solid" [ngClass]="messageType() === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'"></i>
+    {{ message() }}
+  </div>
+
+  <!-- Add / Edit Form Card -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <h5 class="card-title">
+        <i class="fa-solid" [ngClass]="isEditMode ? 'fa-pen-to-square' : 'fa-plus-circle'"></i>
+        {{ isEditMode ? 'Edit Designation' : 'Add New Designation' }}
+      </h5>
+    </div>
+    <div class="card-body">
+      <div class="form-row">
+
+        <!-- Department Dropdown -->
+        <div class="form-group">
+          <label class="form-label">Department</label>
+          <div class="select-wrapper">
+            <select class="form-control" [(ngModel)]="newDesignationObj.departmentId">
+              <option [value]="0" disabled>Select department</option>
+              <option *ngFor="let dept of departmentList()" [value]="dept.departmentId">
+                {{ dept.departmentName }}
+              </option>
+            </select>
+            <i class="fa-solid fa-chevron-down select-arrow"></i>
+          </div>
+        </div>
+
+        <!-- Designation Name -->
+        <div class="form-group">
+          <label class="form-label">Designation Name</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="newDesignationObj.designationName"
+            placeholder="Enter designation name"
+          />
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-actions">
+          <button class="btn btn-save" (click)="onSaveDesignation()">
+            <i class="fa-solid fa-plus"></i> {{ isEditMode ? 'Update' : 'Save' }}
+          </button>
+          <button class="btn btn-reset" (click)="onReset()">
+            <i class="fa-solid fa-rotate-left"></i> Reset
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Designations List Card -->
+  <div class="card">
+    <div class="card-header">
+      <h5 class="card-title">
+        <i class="fa-solid fa-list"></i> Designations List
+      </h5>
+      <span class="badge-count">{{ designationList().length }} Designations</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 80px;">#</th>
+            <th>Designation Name</th>
+            <th>Department</th>
+            <th style="width: 160px; text-align:center;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Rows -->
+          <tr *ngFor="let item of designationList(); let i = index" class="table-row">
+            <td>{{ i + 1 }}</td>
+            <td>
+              <span class="designation-name">
+                <i class="fa-solid fa-id-badge row-icon"></i>
+                {{ item.designationName }}
+              </span>
+            </td>
+            <td>
+              <span class="dept-badge">
+                <i class="fa-solid fa-building" style="margin-right:6px; font-size:12px;"></i>
+                {{ getDepartmentName(item.departmentId) }}
+              </span>
+            </td>
+            <td>
+              <div class="action-btns">
+                <button class="btn-action btn-edit" (click)="onEdit(item)" title="Edit">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+                <button class="btn-action btn-delete" (click)="onDelete(item.designationId)" title="Delete">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Empty State -->
+          <tr *ngIf="designationList().length === 0">
+            <td colspan="4" class="empty-state text-center align-middle">
+              <i class="fa-solid fa-inbox empty-icon"></i>
+              <span>No designations found</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,84 @@
+<!-- Success / Error Messages -->
+<div *ngIf="successMessage()" class="alert alert-success">
+  <i class="fa-solid fa-circle-check"></i> {{ successMessage() }}
+</div>
+<div *ngIf="errorMessage()" class="alert alert-danger">
+  <i class="fa-solid fa-circle-xmark"></i> {{ errorMessage() }}
+</div>
+
+<!-- Employee List Card -->
+  <div class="card">
+    <div class="card-header">
+      <h5 class="card-title">
+        <i class="fa-solid fa-list"></i> Employees List
+      </h5>
+      <span class="badge-count">{{ employeeList().length }} Employees</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:60px">#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>City</th>
+            <th>Role</th>
+            <th style="width:120px; text-align:center;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="table-row" *ngFor="let emp of employeeList(); let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>
+              <span class="emp-name">
+                <span class="emp-avatar">{{ emp.name.charAt(0).toUpperCase() }}</span>
+                {{ emp.name }}
+              </span>
+            </td>
+            <td class="text-muted">{{ emp.email }}</td>
+            <td class="text-muted">{{ emp.contactNo }}</td>
+            <td>
+              <span class="dept-badge">
+                <i class="fa-solid fa-building" style="margin-right:5px; font-size:11px;"></i>
+                {{ emp.departmentName }}
+              </span>
+            </td>
+            <td>
+              <span class="dept-badge">
+                <i class="fa-solid fa-id-badge" style="margin-right:5px; font-size:11px;"></i>
+                {{ emp.designationName }}
+              </span>
+            </td>
+            <td class="text-muted">{{ emp.city || '—' }}</td>
+            <td>
+              <span class="role-badge" [ngClass]="'role-' + (emp.role ? emp.role.toLowerCase() : '')">
+                {{ emp.role || '—' }}
+              </span>
+            </td>
+            <td>
+              <div class="action-btns">
+                <button [routerLink]="['/new-employee', emp.employeeId]" class="btn-action btn-edit" title="Edit">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+                <button class="btn-action btn-delete" (click)="onDelete(emp.employeeId)" title="Delete">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Empty State -->
+          <tr *ngIf="employeeList().length === 0">
+            <td colspan="8" class="empty-state">
+              <i class="fa-solid fa-inbox empty-icon"></i>
+              <span>No employees found</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>

@@ -1,0 +1,173 @@
+<div class="dashboard">
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card stat-card--indigo">
+      <div class="stat-card__icon">
+        <i class="fa-solid fa-users"></i>
+      </div>
+      <div class="stat-card__body">
+        <span class="stat-card__label">Total Employees</span>
+        <span class="stat-card__value">248</span>
+        <span class="stat-card__trend stat-card__trend--up">
+          <i class="fa-solid fa-arrow-trend-up"></i> +12 this month
+        </span>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--violet">
+      <div class="stat-card__icon">
+        <i class="fa-solid fa-user-plus"></i>
+      </div>
+      <div class="stat-card__body">
+        <span class="stat-card__label">New Joiners</span>
+        <span class="stat-card__value">18</span>
+        <span class="stat-card__trend stat-card__trend--up">
+          <i class="fa-solid fa-arrow-trend-up"></i> +4 from last month
+        </span>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--sky">
+      <div class="stat-card__icon">
+        <i class="fa-solid fa-building"></i>
+      </div>
+      <div class="stat-card__body">
+        <span class="stat-card__label">Departments</span>
+        <span class="stat-card__value">12</span>
+        <span class="stat-card__trend stat-card__trend--neutral">
+          <i class="fa-solid fa-minus"></i> No change
+        </span>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--emerald">
+      <div class="stat-card__icon">
+        <i class="fa-solid fa-id-badge"></i>
+      </div>
+      <div class="stat-card__body">
+        <span class="stat-card__label">Designations</span>
+        <span class="stat-card__value">34</span>
+        <span class="stat-card__trend stat-card__trend--up">
+          <i class="fa-solid fa-arrow-trend-up"></i> +2 new roles
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Middle Row: Chart + Activity -->
+  <div class="mid-grid">
+
+    <!-- Growth Chart -->
+    <div class="panel panel--chart">
+      <div class="panel__header">
+        <div>
+          <h2 class="panel__title">Employee Growth</h2>
+          <span class="panel__sub">Headcount over the last 6 months</span>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-dot legend-dot--indigo"></span>
+          <span class="legend-label">Employees</span>
+        </div>
+      </div>
+      <div class="chart-area">
+        <div class="chart-bars">
+          <div class="chart-col" *ngFor="let bar of chartData">
+            <div class="chart-bar-wrap">
+              <span class="chart-tooltip">{{ bar.value }}</span>
+              <div class="chart-bar" [style.height.%]="(bar.value / chartMax) * 100"></div>
+            </div>
+            <span class="chart-label">{{ bar.month }}</span>
+          </div>
+        </div>
+        <div class="chart-yaxis">
+          <span>{{ chartMax }}</span>
+          <span>{{ chartMax / 2 }}</span>
+          <span>0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity Feed -->
+    <div class="panel panel--activity">
+      <div class="panel__header">
+        <div>
+          <h2 class="panel__title">Recent Activity</h2>
+          <span class="panel__sub">Latest system events</span>
+        </div>
+        <span class="live-badge">
+          <span class="live-dot"></span> Live
+        </span>
+      </div>
+      <ul class="activity-list">
+        <li class="activity-item" *ngFor="let act of activities">
+          <div class="activity-icon" [ngClass]="act.iconClass">
+            <i [class]="act.icon"></i>
+          </div>
+          <div class="activity-body">
+            <span class="activity-text">{{ act.text }}</span>
+            <span class="activity-time">{{ act.time }}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Pending Approvals Table -->
+  <div class="panel panel--table">
+    <div class="panel__header">
+      <div>
+        <h2 class="panel__title">Pending Approvals</h2>
+        <span class="panel__sub">New employees awaiting admin review</span>
+      </div>
+      <a routerLink="/new-employee" class="view-all-btn">
+        View All <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Applied On</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let emp of pendingEmployees; let i = index">
+            <td class="td-num">{{ i + 1 }}</td>
+            <td>
+              <div class="emp-name-cell">
+                <div class="emp-avatar">{{ emp.name.charAt(0) }}</div>
+                <span>{{ emp.name }}</span>
+              </div>
+            </td>
+            <td>{{ emp.department }}</td>
+            <td>{{ emp.designation }}</td>
+            <td>{{ emp.appliedOn }}</td>
+            <td><span class="status-badge status-badge--pending">Pending</span></td>
+            <td>
+              <div class="action-btns">
+                <button class="action-btn action-btn--approve" title="Approve">
+                  <i class="fa-solid fa-check"></i>
+                </button>
+                <button class="action-btn action-btn--reject" title="Reject">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+                <button class="action-btn action-btn--view" title="View">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
