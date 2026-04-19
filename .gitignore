@@ -1,0 +1,17 @@
+# .NET / ASP.NET Web API
+bin/
+obj/
+*.user
+.vs/
+
+# Angular (root level)
+employee_manage_app/node_modules/
+employee_manage_app/dist/
+employee_manage_app/.angular/
+
+# Secrets
+**/appsettings.Development.json
+
+# OS
+Thumbs.db
+desktop.ini
